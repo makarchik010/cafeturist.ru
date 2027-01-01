@@ -32,12 +32,6 @@
 		
 		<link rel="stylesheet" type="text/css" href="template/js/slick/slick.css" />
 		<link rel="stylesheet" type="text/css" href="template/css/tiles.css" />
-		<style>
-			#map .gm-style-iw{
-				background: #2a353c;
-				text-align: center;
-			}
-		</style>
 </head>
 
 	<body>
@@ -298,11 +292,19 @@ function googleTranslateElementInit() {
 							
 				</ul>
 				<div class="links map__links">
-				<a target="_blank" href="#" class="btn map__btn">Проложить маршрут</a>
+				<a target="_blank" href="https://yandex.ru/maps/?rtext=~56.856328,53.216952" class="btn map__btn">Проложить маршрут</a>
 				</div>
 			</div>
 		</div>
-		<div id="map" class="map"></div>
+		<div id="map" class="map">
+			<iframe 
+				src="https://yandex.ru/map-widget/v1/?ll=53.216952%2C56.856328&z=16&pt=53.216952,56.856328,pm2rdm" 
+				width="100%" 
+				height="450" 
+				frameborder="0" 
+				style="border:0; display:block;">
+			</iframe>
+		</div>
 	</section>
 </main>
 <!-- callback-->
@@ -554,36 +556,5 @@ function googleTranslateElementInit() {
 			]
 		});
 	</script>
-	<script type="text/javascript">
-		var placemark ='56.856328, 53.216952';
-		var arr = placemark.split(', ');	
-		function initMap() {		
-			var coordinates = {lat: Number(arr[0]), lng: Number(arr[1])},
-				popupContent = '<div class="infowindow-logo">' + $('.header__logo').html() + '</div>',	
-				map = new google.maps.Map(document.getElementById('map'), {
-					center: coordinates,
-					zoom: 16
-				}),
-				marker = new google.maps.Marker({
-					position: coordinates,
-					map: map
-				}),
-				infowindow;
-				(function drawWindow(){
-					if (infowindow != undefined) {
-						infowindow.close();
-					}
-					infowindow = new google.maps.InfoWindow({
-						content: popupContent
-					});	
-					google.maps.event.addListener(infowindow, 'domready', function() {
-						var iwOuter = $('.gm-style-iw');
-						iwOuter.parent().addClass('infowindow');
-					});
-				})();
-				infowindow.open(map, marker);			
-		}
-	</script>
-	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBwmuHdo1522zQjadqIUL2sQcCteMB4uyQ&amp;callback=initMap"></script>
 </body>
 </html>
