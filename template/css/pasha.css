@@ -1,0 +1,136 @@
+.blog_item .calr-image{
+	margin-bottom: -4px;
+}
+.blog_item  .calr-date__day{
+	    font-size: 33px;
+	    line-height: 65px;
+}
+.blog_item  .calr-date__col{
+	line-height: 65px;
+}
+.blog_item  .calr-date__month{
+	font-size: 33px;
+	line-height: 65px;
+}
+.blog_item .calr-event{
+	padding-bottom: 15px;
+}
+
+.blog_item  span{
+	display: block;
+}
+.blog_item  {
+	text-decoration: none;
+}
+.blog_item  .calr-date{
+	display: -moz-flex;
+	display: -ms-flex;
+	display: -o-flex;
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+}
+.blog_item  .calr-event__description{
+	display: none!important;
+}
+.blog_page-img{
+	float: left;
+	margin: 5px 15px 15px 0;
+}
+.blog_page .u-content{
+	margin-bottom: 30px;
+}
+.back-link{
+	text-decoration: none;
+	font-size: 20px;
+	float: right;
+	margin: 20px 0;
+}
+
+
+.nav-tabs li{
+	margin: 0 5px 10px;
+}
+.menu-item__price{
+	line-height: 1;
+}
+.menu-item__price span.rub{
+	font-size: 18.5px;
+	margin-top: 2px;
+}
+.menu-item__title{
+	font-size: 110%;
+	margin-bottom: 5px;
+}
+.menu-item__description{
+	font-size: 14px;
+}
+.menu-item__price{
+	margin-bottom: 8px;
+}
+.GalleryCont {
+	margin: 0 auto;
+	    max-width: 1140px;
+}
+.blog_item  .calr-title{
+	display: -moz-flex;
+	display: -ms-flex;
+	display: -o-flex;
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-ms-align-items: center;
+	-webkit-box-align: center;
+	    -ms-flex-align: center;
+	        align-items: center;
+	-webkit-box-pack: center;
+	    -ms-flex-pack: center;
+	        justify-content: center;
+    background: #000;
+    border-left: 10px solid #000;
+    -webkit-transition: .35s;
+    -o-transition: .35s;
+    transition: .35s;
+    min-height: 65px;
+    text-align: center;
+}
+.blog_item:hover .calr-title {
+    border-color: #2eff4b;
+    color: #2eff4b;
+}
+.footer__social i{
+	-webkit-transition: 0.3s all ease ;
+	-o-transition: 0.3s all ease ;
+	transition: 0.3s all ease ;
+}
+#langSwitch{
+	background: #000;
+}
+footer{
+	position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 1920px;
+    margin: 0 auto;
+}
+body{
+	height: auto;
+}
+.banner img{
+	margin: 0 auto;
+	display: block;
+	max-width: 100%;
+}
+.sale-content {
+	margin: 0 auto;
+	max-width: 600px;
+	font-size: 20px;
+}
+@media (max-width: 991px){
+
+	.blog_item .calr-date__day,.blog_item .calr-date__month , .blog_item .calr-date__week{
+		font-size: 27px;
+	}
+}
