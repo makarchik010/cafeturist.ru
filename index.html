@@ -14,13 +14,14 @@
 		<meta property="og:image" content="" />
 		<meta property="og:description" content="" />
 		<meta property="og:locale" content="ru_RU" />
-		<meta property="og:site_name" content="Кафе "Турист"" />
+		<meta property="og:site_name" content='Кафе "Турист"' />
 
 		<base href="" />
 		<link rel="icon" type="image/png" href="favicon68b3.png?ver=1" />
-		<!--[if lt IE 9]><script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->  
+		<!--[if lt IE 9]><script src="https://html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->  
 		<link href="template/js/fancybox/jquery.fancybox.min.css" rel="stylesheet" type="text/css">
-		<link href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" rel="stylesheet" type="text/css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
 		<link rel="stylesheet" href="template/js/jquery-ui/jquery-ui.min.css">	
 		<link rel="stylesheet" href="template/css/framework.css">
 		<link rel="stylesheet" href="template/css/typography.css">
@@ -30,7 +31,13 @@
 		<meta name="yandex-verification" content="2817f0fba9082248" />
 		
 		<link rel="stylesheet" type="text/css" href="template/js/slick/slick.css" />
-	<link rel="stylesheet" type="text/css" href="template/css/tiles.css" />
+		<link rel="stylesheet" type="text/css" href="template/css/tiles.css" />
+		<style>
+			#map .gm-style-iw{
+				background: #2a353c;
+				text-align: center;
+			}
+		</style>
 </head>
 
 	<body>
@@ -40,7 +47,7 @@
 					<div class="header-top__col header-top__col-left col-1 w50p flex ">
 						<div class="mobile_show w100p ta-c">
 							<a href="index.html" class="header__logo">
-									<img itemprop="logo" src="assets/images/turist2.png" alt="Кафе "Турист"" class="logo__img">
+									<img itemprop="logo" src="assets/images/turist2.png" alt='Кафе "Турист"' class="logo__img">
 							</a>
 							
 						</div>
@@ -102,7 +109,7 @@
 function googleTranslateElementInit() {
   new google.translate.TranslateElement({pageLanguage: 'ru', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
 }
-</script><script async type="text/javascript" src="../translate.google.com/translate_a/elementa0d8.js?cb=googleTranslateElementInit"></script>
+</script><script async type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 						</div>	
 						<div class="mobile_show w100p">
@@ -119,7 +126,7 @@ function googleTranslateElementInit() {
 						<ul class="top-nav top-nav_center-logo flex f-jc-sb f-ai-str">
 							<li class="top-nav__logo">
 								<a href="index.html" class="header__logo">
-									<img itemprop="logo" src="assets/images/turist2.png" alt="Кафе "Турист"" class="logo__img">
+									<img itemprop="logo" src="assets/images/turist2.png" alt='Кафе "Турист"' class="logo__img">
 								</a>
 							</li>
 							  
@@ -181,12 +188,6 @@ function googleTranslateElementInit() {
 </div></div>	
 	</div>
 </section>
-<!-- Фирменные блюда 
-<section class="gallery section">
-		<h2 class="section__title">1</h2>
-		<div class="f-jc-sb">
-		</div>
-</section> -->
 <!-- Шеф -->
 <section class="chef">
 	<div class="tile tiles_1 tile_bg" style="background-image:url(assets/cache/images/assets/snippets/phpthumb/noimage-1920x1100-44e.png);">	
@@ -212,14 +213,6 @@ function googleTranslateElementInit() {
 </div>
  
 </section>
-<!--<section class="calendar section noevents white" style="background-image: url('/template/i/calr-bg.jpg')">
-	<div class="dark-bg"></div>	<div class="wr flex count0">
-				<h2 class="section__title calendar__title w100p">Гастрономический календарь</h2>
-				нет событий	</div>
-	<!--END wr-->
-</section>
-
- -->
 <!-- Меню ресторана -->
 	
 <section class="menu section" >
@@ -228,19 +221,12 @@ function googleTranslateElementInit() {
 
 		<div class="list-icons flex f-jc-sb">
 			<div class="list-icons__item w20p-em img">
-				<a href="menyu/menyu-bara.html" class='f-d-c f-jc-c' style="background-image:url(../cmgajcfoodandmore.wordpress.com/wp-content/uploads/2017/12/dish-of-the-week-saigon-cafe73d9.html?w=640);">
+				<a href="menyu/menyu-bara.html" class='f-d-c f-jc-c' style="background-color: #2a353c;">
 					<span class="list-icons__icon icon-chek"></span>
 					<span class="list-icons__title">Основное меню</span>
 					<span class="list-icons__description"></span>
 				</a>
 			</div>
-			 <!--<div class="list-icons__item w20p-em img">
-				<a href="/menyu" class='f-d-c f-jc-c' style="background-image:url(https://www.prague.eu/object/156/1.jpg);">
-					<span class="list-icons__icon icon-chek"></span>
-					<span class="list-icons__title">Барная карта</span>
-					<span class="list-icons__description"></span>
-				</a>
-			</div> -->
 			<div class="list-icons__item w20p-em img">
 				<a href="menyu/menyu-bara.html" class='f-d-c f-jc-c' style="background-image:url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH825qD8PYCPOb698F64j4-JcrEUXIMixB3L6Td0_W9Qpby17O);">
 					<span class="list-icons__icon icon-chek"></span>
@@ -248,15 +234,8 @@ function googleTranslateElementInit() {
 					<span class="list-icons__description"></span>
 				</a>
 			</div>
-			<!--<div class="list-icons__item w20p-em img">
-				<a href="/menyu" class='f-d-c f-jc-c' style="background-image:url(https://cdn.diffordsguide.com/contrib/stock-images/2018/3/02/20182a7948705e24ffe1aae6f62ed94efff8.jpg);">
-					<span class="list-icons__icon icon-chek"></span>
-					<span class="list-icons__title">Коктейли</span>
-					<span class="list-icons__description"></span>
-				</a>
-			</div> -->
 			<div class="list-icons__item w20p-em img">
-				<a href="http://turist-delivery.ru/" class='f-d-c f-jc-c' style="background-image:url(../images.squarespace-cdn.com/content/56d376871bbee09a4bcf9ae8/1462898760981-1C5H86TN84HMWRGT0HC2/bigstock-Business-Celebrate-Cheerful-En-11996909943a3.jpg?format=1500w);">
+				<a href="http://turist-delivery.ru/" class='f-d-c f-jc-c' style="background-image:url(https://images.squarespace-cdn.com/content/56d376871bbee09a4bcf9ae8/1462898760981-1C5H86TN84HMWRGT0HC2/bigstock-Business-Celebrate-Cheerful-En-119969099.jpg?format=1500w);">
 					<span class="list-icons__icon icon-chek"></span>
 					<span class="list-icons__title">Доставка</span>
 					<span class="list-icons__description"></span>
@@ -439,35 +418,7 @@ function googleTranslateElementInit() {
 		
 			<a itemprop="sameAs" rel='nofollow' target="_blank" href="https://vk.com/turistcafe18"><i class="fa fa-vk"></i></a>
 		
-<a itemprop="sameAs" rel='nofollow' target="_blank" href="https://vk.com/dostavkaturistcafe18"><i class="fa fa-vk"></i></a>		
-		
-			 
-		
-			 
-			
-			 
-			
-			 
-			
-			
-		
-<div>
-<!--
- Analytics disabled pending consent flow implementation.
- Before re-enabling, ALL of the following must be in place:
- [ ] Consent banner with explicit opt-in / opt-out actions
- [ ] This script loads ONLY after explicit opt-in, never on page load
- [ ] User choice persisted (~12 months); opt-out = script never initializes
- [ ] Site privacy policy published, covering analytics cookies
- Legal basis: 152-FZ
--->
-
-<!-- Yandex.Metrika informer -->
-<!-- <a href="https://metrika.yandex.ru/stat/?id=66048106&amp;from=informer"
-target="_blank" rel="nofollow"><img src="https://informer.yandex.ru/informer/66048106/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
-style="width:88px; height:31px; border:0;" alt="Яндекс.Метрика" title="Яндекс.Метрика: данные за сегодня (просмотры, визиты и уникальные посетители)" class="ym-advanced-informer" data-cid="66048106" data-lang="ru" /></a> -->
-<!-- /Yandex.Metrika informer -->
-</div>			
+			<a itemprop="sameAs" rel='nofollow' target="_blank" href="https://vk.com/dostavkaturistcafe18"><i class="fa fa-vk"></i></a>		
     </div>  
 
     <div class="footer__item"> 
@@ -479,14 +430,13 @@ style="width:88px; height:31px; border:0;" alt="Яндекс.Метрика" tit
     </div>      
   </div>
 </footer>
-<!-- MySQL: 18 запросов за 0,0104 s сек, PHP: 0,0419 s сек, Total: 0,0523 s сек. From database Memory : 2,5 mb-->
-</div>
+
 <div id="popup-1" class="popup">
 	<div class="popup-header">Резерв</div>
 	<form method="post" action="https://cafeturist.ru/form/" class="form-reserv js-form-submit" novalidate>
 
 		<input name="form" type="hidden" value="reserv">
--		<input type="text" name='phone' class="dn form__protect"  value=""> 
+		<input type="text" name='phone' class="dn form__protect"  value=""> 
 
 
 		<div class="form-row form-reserv__type flex f-jc-sb">
@@ -575,88 +525,65 @@ style="width:88px; height:31px; border:0;" alt="Яндекс.Метрика" tit
 		<div class="form-row ta-c">
 			<button type="submit" class="btn">Отправить</button>
 		</div>	
-		<form>	
+	</form>	
 	<div class="form__success">Ваша заявка успешно отправлена.<br>Наши менеджеры свяжутся с Вами.</div>
 	<div class="form__error">Произошла ошибка,<br>попробуйте еще раз!</div>			
 </div>
 
-	<script
-	  src="../code.jquery.com/jquery-3.3.1.min.js"
-	  integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
-	  crossorigin="anonymous"></script>
-	<script src="http://code-ya.jivosite.com/widget/oOg643lsH3" async></script>
+	<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
 	<script type="text/javascript" src="template/js/lib.js"></script> 
 	<script type="text/javascript" src="template/js/fancybox/jquery.fancybox.min.js"></script>
 	<script type="text/javascript" src="template/js/script.js"></script>
-	
-	<link href="template/css/jquery.fancybox.min.css" rel="stylesheet" type="text/css">
-
 	<script type="text/javascript" src="template/js/slick/slick.min.js"></script>
-		<script>
-			$('.header-slider').slick({
-				centerMode: true,
-				centerPadding: '20%',
-				slidesToShow: 1,
-				infinite: true,
-				autoplay: false, 
-				arrows: true,    
-				dots:true,
-				responsive: [
-     
-    {
-      breakpoint: 768,
-      settings: {
-        centerMode:  false
-      }
-    } 
-   
-  ]
-			});
-		</script>
+	<script>
+		$('.header-slider').slick({
+			centerMode: true,
+			centerPadding: '20%',
+			slidesToShow: 1,
+			infinite: true,
+			autoplay: false, 
+			arrows: true,    
+			dots:true,
+			responsive: [
+				{
+					breakpoint: 768,
+					settings: {
+						centerMode: false
+					}
+				} 
+			]
+		});
+	</script>
+	<script type="text/javascript">
+		var placemark ='56.856328, 53.216952';
+		var arr = placemark.split(', ');	
+		function initMap() {		
+			var coordinates = {lat: Number(arr[0]), lng: Number(arr[1])},
+				popupContent = '<div class="infowindow-logo">' + $('.header__logo').html() + '</div>',	
+				map = new google.maps.Map(document.getElementById('map'), {
+					center: coordinates,
+					zoom: 16
+				}),
+				marker = new google.maps.Marker({
+					position: coordinates,
+					map: map
+				}),
+				infowindow;
+				(function drawWindow(){
+					if (infowindow != undefined) {
+						infowindow.close();
+					}
+					infowindow = new google.maps.InfoWindow({
+						content: popupContent
+					});	
+					google.maps.event.addListener(infowindow, 'domready', function() {
+						var iwOuter = $('.gm-style-iw');
+						iwOuter.parent().addClass('infowindow');
+					});
+				})();
+				infowindow.open(map, marker);			
+		}
+	</script>
+	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBwmuHdo1522zQjadqIUL2sQcCteMB4uyQ&amp;callback=initMap"></script>
 </body>
-
-
-<!-- Mirrored from https://cafeturist.ru/ by HTTrack Website Copier/3.x [XR&CO], Fri, 01 Jan 2027 14:47:02 GMT -->
 </html>
-<script type="text/javascript">
-	var placemark ='56.856328, 53.216952';
-	var arr = placemark.split(', ');	
-	function initMap() {		
-		var coordinates = {lat: Number(arr[0]), lng: Number(arr[1])},
-			popupContent = '<div class="infowindow-logo">' + $('.header__logo').html() + '</div>',	
-    
-			map = new google.maps.Map(document.getElementById('map'), {
-				center: coordinates,
-				zoom: 16
-			}),
-			marker = new google.maps.Marker({
-				position: coordinates,
-				map: map
-			}),
-			infowindow
-			(function drawWindow(){
-
-				if (infowindow != undefined) {
-					infowindow.close();
-				}
-
-				infowindow = new google.maps.InfoWindow({
-					content: popupContent
-				});	
-				google.maps.event.addListener(infowindow, 'domready', function() {
-					var iwOuter = $('.gm-style-iw');
-					iwOuter.parent().addClass('infowindow');
-					
-				});
-			})()
-			infowindow.open(map, marker);			
-			
-}
-</script>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBwmuHdo1522zQjadqIUL2sQcCteMB4uyQ&amp;callback=initMap"></script>
-<style>
-	#map .gm-style-iw{
-		background: #2a353c;
-		text-align: center;
-	}
-</style>
