@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доставка | Кафе "Турист"</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    :root { --bg: #f6f6f6; --card: #fff; --dark: #2a353c; --accent: #c59d5f; --text: #222; --muted: #666; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    header { background: var(--dark); color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: #fff; text-decoration: none; font-size: 14px; }
+    .brand { font-weight: 700; font-size: 18px; color: var(--accent); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 16px; }
+    .cat-btn { border: 1px solid #ddd; background: #fff; padding: 8px 14px; border-radius: 20px; cursor: pointer; white-space: nowrap; font-size: 14px; }
+    .cat-btn.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.06); display: flex; flex-direction: column; }
+    .card-img { height: 150px; background: linear-gradient(135deg, #2a353c, #485b66); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.4); font-size: 40px; background-size: cover; background-position: center; }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+    .card-weight { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .card-desc { font-size: 13px; color: #555; flex: 1; margin-bottom: 12px; line-height: 1.4; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-weight: 700; font-size: 18px; }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .btn:hover { opacity: .92; }
+    .cart-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 12px 20px; border-radius: 12px; display: none; align-items: center; gap: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 30; max-width: 92%; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+    .modal { background: #fff; width: 100%; max-width: 480px; border-radius: 14px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .modal h2 { margin-bottom: 12px; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; gap: 8px; }
+    .qty-ctrl button { width: 26px; height: 26px; border: 1px solid #ccc; background: #fff; border-radius: 6px; cursor: pointer; }
+    input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; font-size: 14px; }
+    .msg { padding: 10px; border-radius: 8px; margin-top: 10px; display: none; font-size: 14px; }
+    .msg.ok { background: #e8f5e9; color: #2e7d32; display: block; }
+    .msg.err { background: #ffebee; color: #c62828; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><a href="index.html">← На главную</a></div>
+    <div class="brand">Кафе «Турист» — Доставка</div>
+    <a href="tel:+79962173285">+7 (996) 217-32-85</a>
+  </header>
+
+  <div class="wrap">
+    <div id="cats" class="cats"></div>
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <div id="cartBar" class="cart-bar">
+    <span id="cartSummary">0 товаров — 0 ₽</span>
+    <button class="btn" onclick="openCart()">Оформить заказ</button>
+  </div>
+
+  <div id="modalBg" class="modal-bg" onclick="if(event.target===this) closeCart()">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2>Ваш заказ</h2>
+        <button onclick="closeCart()" style="border:none;background:none;font-size:22px;cursor:pointer;">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="font-weight:700;font-size:18px;margin:12px 0;">Итого: <span id="cartTotal">0</span> ₽</div>
+      <form id="orderForm">
+        <input name="name" placeholder="Ваше имя *" required>
+        <input name="phone" placeholder="Телефон *" required>
+        <input name="address" placeholder="Адрес доставки *" required>
+        <select name="payment">
+          <option value="Перевод / СБП">Оплата при получении (СБП / перевод)</option>
+          <option value="Картой курьеру">Картой курьеру</option>
+          <option value="Наличными">Наличными</option>
+        </select>
+        <textarea name="comment" placeholder="Комментарий к заказу (подъезд, приборы...)" rows="2"></textarea>
+        <button type="submit" class="btn" style="width:100%;">Отправить заказ</button>
+      </form>
+      <div id="orderMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'ВСТАВЬ_СЮДА_URL_APPS_SCRIPT';
+
+    // Стартовый каталог (если Google Таблица ещё не заполнена)
+    const FALLBACK_MENU = [
+      { id: 1, category: 'Салаты', name: 'Классический Цезарь с цыпленком', weight: '200 г', description: 'Романо, айсберг, черри, куриная грудка, пармезан, чиабатта, соус.', price: 780, image: '' },
+      { id: 2, category: 'Салаты', name: 'Салат Греческий', weight: '190 г', description: 'Романо, айсберг, черри, огурец, перец болгарский, маслины, брынза.', price: 750, image: '' },
+      { id: 3, category: 'Супы', name: 'Солянка сборная мясная', weight: '250 г', description: 'Говядина, колбаса п/к, грудинка, язык отварной, огурцы соленые, сметана.', price: 350, image: '' },
+      { id: 4, category: 'Супы', name: 'Борщ из свежей капусты с мясом', weight: '250 г', description: 'Говядина, капуста, морковь, лук, картофель, свекла, сметана.', price: 250, image: '' },
+      { id: 5, category: 'Горячее', name: 'Говядина строганов', weight: '200 г', description: 'Говядина, белые грибы, шампиньоны, сливки, картофель, черри.', price: 930, image: '' },
+      { id: 6, category: 'Пицца', name: 'Четыре сыра', weight: '400 г', description: 'Неаполитано, моцарелла, пармезан, чеддер, дор-блю.', price: 1250, image: '' },
+      { id: 7, category: 'Пицца', name: 'Маргарита', weight: '380 г', description: 'Соус неаполитано, томаты свежие, сыр моцарелла.', price: 710, image: '' },
+      { id: 8, category: 'Пасты, WOK', name: 'Паста с креветками', weight: '200 г', description: 'Фетучини, креветки, томаты, сливочный соус с базиликом.', price: 530, image: '' },
+      { id: 9, category: 'Напитки', name: 'Морс клюквенный', weight: '0,5 л', description: 'Ягоды клюквы, вода, сахар.', price: 270, image: '' }
+    ];
+
+    let menu = [...FALLBACK_MENU];
+    let activeCat = 'Все';
+    let cart = JSON.parse(localStorage.getItem('turist_cart') || '{}');
+
+    async function loadMenu() {
+      if (APPS_SCRIPT_URL.startsWith('http')) {
+        try {
+          const res = await fetch(APPS_SCRIPT_URL);
+          const data = await res.json();
+          if (data.items && data.items.length) menu = data.items;
+        } catch (e) {}
+      }
+      renderCats();
+      renderGrid();
+      updateCartBar();
+    }
+
+    function renderCats() {
+      const cats = ['Все', ...new Set(menu.map(i => i.category))];
+      document.getElementById('cats').innerHTML = cats.map(c =>
+        `<button class="cat-btn ${c === activeCat ? 'active' : ''}" onclick="activeCat='${c}';renderCats();renderGrid();">${c}</button>`
+      ).join('');
+    }
+
+    function renderGrid() {
+      const list = activeCat === 'Все' ? menu : menu.filter(i => i.category === activeCat);
+      document.getElementById('grid').innerHTML = list.map(i => `
+        <div class="card">
+          <div class="card-img" style="${i.image ? `background-image:url('${i.image}')` : ''}">${i.image ? '' : '<i class="fa fa-cutlery"></i>'}</div>
+          <div class="card-body">
+            <div class="card-title">${i.name}</div>
+            <div class="card-weight">${i.weight || ''}</div>
+            <div class="card-desc">${i.description || ''}</div>
+            <div class="card-foot">
+              <div class="price">${i.price} ₽</div>
+              <button class="btn" onclick="addToCart(${JSON.stringify(i.id)})">В корзину</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+    }
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      saveCart();
+      renderCartModal();
+    }
+    function saveCart() {
+      localStorage.setItem('turist_cart', JSON.stringify(cart));
+      updateCartBar();
+    }
+    function getCartItems() {
+      return Object.entries(cart).map(([id, qty]) => {
+        const item = menu.find(m => String(m.id) === String(id));
+        return item ? { ...item, qty } : null;
+      }).filter(Boolean);
+    }
+    function updateCartBar() {
+      const items = getCartItems();
+      const count = items.reduce((s, i) => s + i.qty, 0);
+      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const bar = document.getElementById('cartBar');
+      bar.style.display = count ? 'flex' : 'none';
+      document.getElementById('cartSummary').textContent = `${count} шт. — ${total} ₽`;
+    }
+    function openCart() { renderCartModal(); document.getElementById('modalBg').style.display = 'flex'; }
+    function closeCart() { document.getElementById('modalBg').style.display = 'none'; }
+    function renderCartModal() {
+      const items = getCartItems();
+      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartItems').innerHTML = items.length ? items.map(i => `
+        <div class="cart-row">
+          <div><b>${i.name}</b><br><small>${i.price} ₽</small></div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty('${i.id}', -1)">-</button>
+            <span style="padding:0 6px;">${i.qty}</span>
+            <button onclick="changeQty('${i.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join('') : '<p>Корзина пуста</p>';
+      document.getElementById('cartTotal').textContent = total;
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('orderMsg');
+      const items = getCartItems();
+      if (!items.length) { msg.className = 'msg err'; msg.textContent = 'Добавьте блюда в корзину'; return; }
+      const f = e.target;
+      const payload = {
+        type: 'delivery',
+        name: f.name.value, phone: f.phone.value, address: f.address.value,
+        payment: f.payment.value, comment: f.comment.value,
+        items: items.map(i => ({ name: i.name, price: Number(i.price), qty: i.qty })),
+        total: items.reduce((s, i) => s + Number(i.price) * i.qty, 0)
+      };
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        msg.className = 'msg ok';
+        msg.textContent = 'Заказ отправлен! Мы скоро перезвоним.';
+        cart = {}; saveCart(); renderCartModal(); f.reset();
+      } catch (err) {
+        msg.className = 'msg err';
+        msg.textContent = 'Ошибка отправки. Позвоните по телефону +7 (996) 217-32-85';
+      }
+    });
+
+    loadMenu();
+  </script>
+</body>
+</html>
